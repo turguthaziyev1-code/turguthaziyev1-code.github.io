@@ -1,0 +1,504 @@
+<!doctype html><html lang="az"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1F4FB5"><meta name="google-site-verification" content="ogKuFa7eDKAnc1ysBIPPLA9dU-CcRCj7e2lPl8Z8esA" /><title>Fazms</title><meta name="description" content="Fazms: elektron kitab, PDF, Word və elmi məqalələr mağazası. Sifarişlə slayd, referat, tərcümə və məqalə köməyi."><meta property="og:title" content="Fazms"><meta property="og:description" content="Elektron kitab, PDF, Word və elmi məqalələr mağazası. Sifarişlə slayd, referat və tərcümə."><meta property="og:type" content="website"><link rel="canonical" href="https://turguthaziyev1-code.github.io/"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><meta name="claude:viewport-fit-sides" content="cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap"><style id="fz-style">
+/* Layout: mobile app shell — sticky header, single scrolling column (max 720px), fixed bottom tab bar, bottom sheet for details. Lapis + Samarkand-turquoise tile world. */
+:root{
+  --bg:#F3F5F8; --surface:#FFFFFF; --ink:#141B2D; --muted:#5A6378; --line:#DCE1EA; --chip:#E7ECF5;
+  --accent:#1F4FB5; --accent-ink:#FFFFFF; --teal:#0E7F76; --teal-ink:#FFFFFF; --danger:#B3261E; --scrim:rgba(10,14,25,.45);
+  --c-ebook:#0E7F76; --c-pdf:#A23B2C; --c-word:#1F4FB5; --c-article:#9A6410; --c-other:#6B3F8C;
+  --f-display:"Unbounded","Golos Text",system-ui,sans-serif; --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D1220; --surface:#161D2E; --ink:#E9EDF6; --muted:#9BA5BB; --line:#283149; --chip:#1F283C;
+  --accent:#7398F2; --accent-ink:#0B1020; --teal:#3BC1B3; --teal-ink:#06201D; --danger:#F2867D; --scrim:rgba(0,0,0,.6);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1220; --surface:#161D2E; --ink:#E9EDF6; --muted:#9BA5BB; --line:#283149; --chip:#1F283C;
+  --accent:#7398F2; --accent-ink:#0B1020; --teal:#3BC1B3; --teal-ink:#06201D; --danger:#F2867D; --scrim:rgba(0,0,0,.6);
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.inner{max-width:720px;margin:0 auto}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:34px;height:34px;border-radius:10px;flex:none;background:var(--accent);
+  background-image:repeating-conic-gradient(from 45deg,rgba(255,255,255,.22) 0 25%,transparent 0 50%);background-size:12px 12px;
+  display:grid;place-items:center;color:var(--accent-ink);font-family:var(--f-display);font-weight:700;font-size:16px}
+.brand b{font-family:var(--f-display);font-weight:700;font-size:19px;letter-spacing:.01em;display:block;line-height:1.1}
+.brand small{display:block;color:var(--muted);font-size:12px;line-height:1.2}
+.langs{display:flex;background:var(--chip);border-radius:999px;padding:3px;gap:2px}
+.langs button{border:0;background:transparent;border-radius:999px;padding:5px 8px;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--muted);cursor:pointer;min-width:34px}
+.langs button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+
+main{padding-block:18px calc(96px + env(safe-area-inset-bottom,0px))}
+.stack{display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:22px} h2{font-size:18px} h3{font-size:15px}
+.lead{color:var(--muted);margin:6px 0 0;max-width:60ch}
+
+/* search + chips */
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.search svg{flex:none;color:var(--muted)}
+.search input{flex:1;min-width:0;border:0;background:transparent;padding:12px 0;outline:none}
+.search:focus-within{border-color:var(--accent)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+
+/* grid + cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px}
+.card{border:0;background:transparent;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card:hover .cover{transform:translateY(-2px)}
+.cover{position:relative;aspect-ratio:3/4;max-width:100%;border-radius:10px;overflow:hidden;color:#fff;padding:12px;display:flex;flex-direction:column;justify-content:space-between;
+  background:var(--cc);transition:transform .15s ease;box-shadow:0 6px 16px -8px rgba(10,20,40,.45)}
+.cover::before{content:"";position:absolute;inset:0;opacity:.18;
+  background:repeating-conic-gradient(from 45deg,#fff 0 25%,transparent 0 50%) 0 0/22px 22px}
+.cover::after{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:rgba(0,0,0,.18)}
+.cover>*{position:relative}
+.cover .fmt{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.28);align-self:flex-start;padding:3px 7px;border-radius:5px}
+.cover .ct{font-family:var(--f-display);font-weight:500;font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.t-ebook{--cc:var(--c-ebook)} .t-pdf{--cc:var(--c-pdf)} .t-word{--cc:var(--c-word)} .t-article{--cc:var(--c-article)} .t-other{--cc:var(--c-other)}
+.card .ti{font-weight:600;font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.card .au{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-weight:700;font-variant-numeric:tabular-nums}
+.badge{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line);border-radius:5px;padding:1px 5px}
+
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r);padding:28px 20px;text-align:center;color:var(--muted)}
+.empty h3{color:var(--ink);margin-bottom:6px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 18px;font-weight:600;cursor:pointer;text-decoration:none;min-height:48px}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-wa{background:var(--teal);color:var(--teal-ink)}
+.btn-ghost{background:var(--chip);color:var(--ink)}
+.btn-small{min-height:36px;padding:7px 12px;font-size:13px;border-radius:9px}
+.btn-danger{background:transparent;color:var(--danger);border:1px solid currentColor}
+.btn[disabled]{opacity:.55;cursor:default}
+.block{width:100%}
+
+/* sheet */
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--surface);width:100%;max-width:560px;max-height:92%;overflow-y:auto;border-radius:20px 20px 0 0;
+  padding:10px max(18px,env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));
+  animation:up .22s ease}
+@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}.cover{transition:none}}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+.sheet-head{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:start}
+.sheet-head .cover{padding:9px}
+.sheet-head .cover .ct{font-size:11px}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:14px}
+.meta dt{color:var(--muted)} .meta dd{margin:0;overflow-wrap:anywhere}
+.big-price{font-family:var(--f-display);font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--muted);margin:0}
+.waline{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--chip);border-radius:12px;padding:10px 12px}
+.waline span{font-variant-numeric:tabular-nums;font-weight:600;user-select:all}
+.desc{margin:0;white-space:pre-line}
+.x{position:sticky;top:0;float:right;border:0;background:var(--chip);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1}
+
+/* forms */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f.full{grid-column:1/-1}
+@media (max-width:520px){.form{grid-template-columns:1fr}}
+.f label{font-size:13px;font-weight:600}
+.f label em{font-style:normal;font-weight:400;color:var(--muted)}
+.f input,.f select,.f textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:11px 12px;min-width:0}
+.f textarea{min-height:92px;resize:vertical}
+.f [aria-invalid="true"]{border-color:var(--danger)}
+.err{color:var(--danger);font-size:12px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);flex:none}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;line-height:1.35}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:12px;margin-bottom:8px}
+@media (max-width:420px){.steps{grid-template-columns:1fr}.steps li{display:flex;gap:10px;align-items:center}.steps li::before{margin:0;flex:none}}
+.fee{display:inline-flex;align-items:baseline;gap:6px;font-family:var(--f-display);font-weight:700;font-size:15px;color:var(--accent)}
+textarea.msg{width:100%;min-height:170px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;font-size:13px;resize:vertical}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions>*{flex:1 1 180px}
+
+/* admin list */
+.alist{display:flex;flex-direction:column}
+.aitem{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.aitem:first-child{border-top:0}
+.aitem .cover{padding:0;border-radius:6px;box-shadow:none}
+.aitem .ti{font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.aitem .sub{font-size:12px;color:var(--muted)}
+.aitem .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav .inner{display:flex;padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+.nav button{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 10px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.nav button[aria-current="page"]{color:var(--accent)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;max-width:calc(100% - 32px)}
+.svc{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.svc .top2{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.svc h3{font-size:15px}
+.svc .pr{font-family:var(--f-display);font-weight:700;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.svc .facts{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.svc .facts span{background:var(--chip);border-radius:6px;padding:2px 8px}
+.svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.est{display:flex;justify-content:space-between;align-items:baseline;background:var(--chip);border-radius:12px;padding:12px 14px;font-weight:600}
+.est b{font-family:var(--f-display);font-size:18px;font-variant-numeric:tabular-nums}
+.ro{font-size:13px;color:var(--muted);background:var(--chip);border-radius:10px;padding:10px 12px}
+</style><div id="app"></div><script type="application/json" id="fz-data">{"items": [], "services": [{"id": "s-article", "price": 60, "unit": null, "min": 0, "days": "5–7", "name": {"az": "Elmi məqalə: hazırlıq köməyi", "uz": "Ilmiy maqola: tayyorlashda yordam", "tr": "Bilimsel makale: hazırlık desteği", "en": "Research paper: writing support", "ru": "Научная статья: помощь в подготовке"}, "desc": {"az": "Mövzu seçimi, struktur, mənbələrin toplanması, redaktə və jurnal tələblərinə uyğun formatlaşdırma.", "uz": "Mavzu tanlash, tuzilma, manbalar to‘plash, tahrir va jurnal talablariga mos formatlash.", "tr": "Konu seçimi, yapı, kaynak taraması, düzenleme ve dergi kurallarına göre biçimlendirme.", "en": "Topic choice, structure, sources, editing and formatting to the journal’s requirements.", "ru": "Выбор темы, структура, подбор источников, редактура и оформление по требованиям журнала."}}, {"id": "s-slides", "price": 1, "unit": "slide", "min": 10, "days": "1–2", "name": {"az": "Slayd təqdimatı", "uz": "Slayd taqdimot", "tr": "Slayt sunumu", "en": "Slide presentation", "ru": "Презентация"}, "desc": {"az": "Mövzunuza uyğun dizayn, şəkillər və qısa mətnlərlə PowerPoint təqdimatı.", "uz": "Mavzuingizga mos dizayn, rasmlar va qisqa matnlar bilan PowerPoint taqdimot.", "tr": "Konunuza uygun tasarım, görseller ve kısa metinlerle PowerPoint sunumu.", "en": "A PowerPoint deck designed for your topic, with images and concise text.", "ru": "Презентация PowerPoint с дизайном под вашу тему, иллюстрациями и кратким текстом."}}, {"id": "s-independent", "price": 15, "unit": null, "min": 0, "days": "2–3", "name": {"az": "Sərbəst iş (Word)", "uz": "Mustaqil ish (Word)", "tr": "Ödev (Word)", "en": "Independent assignment (Word)", "ru": "Самостоятельная работа (Word)"}, "desc": {"az": "Plan, mənbələr və universitet tələblərinə uyğun tərtibatla Word sənədi.", "uz": "Reja, manbalar va universitet talablariga mos rasmiylashtirilgan Word hujjat.", "tr": "Plan, kaynaklar ve üniversite kurallarına uygun düzenlenmiş Word belgesi.", "en": "A Word document with an outline, sources and university-standard formatting.", "ru": "Документ Word с планом, источниками и оформлением по требованиям вуза."}}, {"id": "s-essay", "price": 10, "unit": null, "min": 0, "days": "1–2", "name": {"az": "Referat və esse", "uz": "Referat va esse", "tr": "Rapor ve deneme", "en": "Report or essay", "ru": "Реферат и эссе"}, "desc": {"az": "Seçdiyiniz mövzuda 5–15 səhifəlik, mənbələri göstərilmiş mətn.", "uz": "Tanlangan mavzuda 5–15 betlik, manbalari ko‘rsatilgan matn.", "tr": "Seçtiğiniz konuda 5–15 sayfalık, kaynakçalı metin.", "en": "5–15 pages on your topic, with sources cited.", "ru": "Текст на 5–15 страниц по вашей теме со списком источников."}}, {"id": "s-course", "price": 30, "unit": null, "min": 0, "days": "5–7", "name": {"az": "Kurs işinin tərtibatı", "uz": "Kurs ishini rasmiylashtirish", "tr": "Dönem ödevi düzenleme", "en": "Coursework formatting", "ru": "Оформление курсовой работы"}, "desc": {"az": "Titul vərəqi, mündəricat, istinadlar və ədəbiyyat siyahısı standartlara uyğun.", "uz": "Titul varag‘i, mundarija, havolalar va adabiyotlar ro‘yxati standart bo‘yicha.", "tr": "Kapak, içindekiler, atıflar ve kaynakça standartlara uygun.", "en": "Title page, contents, citations and bibliography set to the standard.", "ru": "Титульный лист, содержание, ссылки и список литературы по стандарту."}}, {"id": "s-translate", "price": 5, "unit": "page", "min": 1, "days": "1–3", "name": {"az": "Tərcümə", "uz": "Tarjima", "tr": "Çeviri", "en": "Translation", "ru": "Перевод"}, "desc": {"az": "Azərbaycan, özbək, türk, ingilis və rus dilləri arasında tərcümə. Qiymət 1 səhifə (250 söz) üçündür.", "uz": "Ozarbayjon, o‘zbek, turk, ingliz va rus tillari o‘rtasida tarjima. Narx 1 bet (250 so‘z) uchun.", "tr": "Azerbaycanca, Özbekçe, Türkçe, İngilizce ve Rusça arasında çeviri. Fiyat 1 sayfa (250 kelime) içindir.", "en": "Between Azerbaijani, Uzbek, Turkish, English and Russian. Price is per page (250 words).", "ru": "Между азербайджанским, узбекским, турецким, английским и русским. Цена за страницу (250 слов)."}}]}</script><script id="fz-app">
+(function(){
+var WA_OWNER='998507836915', WA_OWNER_SHOW='+998 50 783 69 15', FEE='2 ₼';
+var LANGS=['az','uz','tr','en','ru'];
+var TYPES=['ebook','pdf','word','article','other'];
+var T={
+az:{services:'Xidmətlər',svcTitle:'Sifarişlə hazırlanan işlər',svcIntro:'Xidməti seçin, formu doldurun və sifarişi WhatsApp-da göndərin. Son qiymət və müddət işin həcminə görə razılaşdırılır.',order:'Sifariş ver',unit_slide:'slayd',unit_page:'səhifə',minQty:'minimum {n} {u}',duration:'Müddət',days:'{d} gün',oTopic:'Mövzu',oField:'Sahə / fənn',oLang:'İşin dili',oQty_slide:'Slayd sayı',oQty_page:'Səhifə sayı',oDeadline:'Son tarix',oNotes:'Əlavə qeyd',est:'Təxmini qiymət',orderMsg:'Salam! Fazms-da "{name}" xidmətini sifariş etmək istəyirəm.',orderReady:'Sifarişiniz hazırdır',orderReadyText:'Mesajı WhatsApp-da göndərin, qiyməti və ödənişi orada razılaşdıraq.',back:'Geri',svcEmpty:'Hələ xidmət yoxdur.',admSvcTitle:'Xidmətləri idarə et',admSvcAdd:'Yeni xidmət',admSvcEdit:'Xidməti dəyiş',admSvcName:'Xidmətin adı',admSvcDesc:'Təsvir',admSvcUnit:'Qiymət nəyə görədir',unit_none:'Bütün iş üçün',admSvcMin:'Minimum say',admSvcDays:'Müddət, gün (məs. 2–3)',appTag:'Elektron materiallar mağazası',catalog:'Kataloq',sell:'Elan ver',admin:'Admin',heroTitle:'Kitab, PDF, Word və elmi məqalələr',heroText:'Materialı seçin, WhatsApp-da yazın, ödənişdən sonra fayl sizə göndərilir.',search:'Ad və ya müəllif axtar',all:'Hamısı',ebook:'E-kitab',pdf:'PDF',word:'Word',article:'Elmi məqalə',other:'Digər',found:'{n} material',emptyTitle:'Hələ material yoxdur',emptyText:'Yeni materiallar əlavə olunanda burada görünəcək.',noMatch:'Axtarışa uyğun material tapılmadı.',pages:'səh.',author:'Müəllif',seller:'Satıcı',format:'Format',lang:'Dil',buy:'WhatsApp-da satın al',buyNote:'Düymə satıcının WhatsApp-ını açır. Ödənişi edin, material sizə WhatsApp ilə göndəriləcək.',waLabel:'WhatsApp nömrəsi',copy:'Kopyala',copied:'Kopyalandı',close:'Bağla',sample:'Nümunə',buyMsg:'Salam! Fazms tətbiqində "{title}" ({price}) materialını almaq istəyirəm.',sellTitle:'Materialınızı satın',sellIntro:'Formu doldurun və WhatsApp-da göndərin. Ödənişdən sonra elanınız kataloqda yayımlanır, alıcılar birbaşa sizə yazır.',perListing:'hər elan',step1:'Formu doldurun',step2:'WhatsApp-da göndərin',step3:'2 ₼ ödəyin, elan yayımlanır',fTitle:'Materialın adı',fAuthor:'Müəllif',fType:'Növü',fPrice:'Qiymət (₼)',fPages:'Səhifə sayı',fLang:'Materialın dili',fDesc:'Qısa təsvir',fName:'Adınız',fWa:'WhatsApp nömrəniz',optional:'(istəyə görə)',sellSubmit:'Elanı hazırla',required:'Bu xananı doldurun',badWa:'Nömrəni ölkə kodu ilə yazın, məs. +994 50 123 45 67',sellReadyTitle:'Elanınız hazırdır',sellReadyText:'Mesajı WhatsApp-da göndərin. 2 ₼ ödənişdən sonra elanınız yayımlanacaq.',sendWa:'WhatsApp-da göndər',copyMsg:'Mesajı kopyala',editForm:'Formu dəyiş',sellMsg:'Salam! Fazms-da elan yerləşdirmək istəyirəm (2 ₼).',
+ admTitle:'Materialları idarə et',admText:'Burada etdiyiniz dəyişikliklər dərhal hamı üçün yayımlanır. Bu bölməni yalnız siz görürsünüz.',admAdd:'Yeni material',admEdit:'Materialı dəyiş',admOwn:'Bu mənim materialımdır (alıcılar mənə yazır)',admSellerName:'Satıcının adı',admSellerWa:'Satıcının WhatsApp nömrəsi',admSave:'Yadda saxla və yayımla',admCancel:'Ləğv et',admEditBtn:'Dəyiş',admDelete:'Sil',admConfirm:'Silinsin?',admList:'Kataloqdakı materiallar',admSaving:'Yayımlanır…',admSaved:'Yayımlandı',admRemoveSamples:'Bütün nümunələri sil',admSampleNote:'“Nümunə” nişanlı materiallar görünüşü yoxlamaq üçündür. Öz materiallarınızı əlavə etdikdən sonra onları silin.',admNone:'Kataloq boşdur.',mine:'Mənim',readonly:'Bu görünüşdə dəyişiklik saxlamaq olmur.',admExportTitle:'Qeydiyyatsız versiya (sayt faylı)',admExportText:'Müştərilər tətbiqi qeydiyyatsız açsın deyə bu faylı pulsuz hostinqə (məs. Netlify Drop) yükləyin və APK-nı həmin linkdən hazırlayın. Kataloqu dəyişəndən sonra faylı yenidən yükləyib hostinqdə köhnəsini əvəz edin.',admExportBtn:'index.html faylını yüklə',admExportOk:'Fayl yükləndi',admExportNo:'Bu görünüşdə fayl yükləmək olmur.',saveErr:'Saxlamaq alınmadı. Bir az sonra yenidən cəhd edin.'},
+uz:{services:'Xizmatlar',svcTitle:'Buyurtma asosida tayyorlanadigan ishlar',svcIntro:'Xizmatni tanlang, shaklni to‘ldiring va buyurtmani WhatsApp’da yuboring. Yakuniy narx va muddat ish hajmiga qarab kelishiladi.',order:'Buyurtma berish',unit_slide:'slayd',unit_page:'bet',minQty:'kamida {n} {u}',duration:'Muddat',days:'{d} kun',oTopic:'Mavzu',oField:'Soha / fan',oLang:'Ish tili',oQty_slide:'Slaydlar soni',oQty_page:'Betlar soni',oDeadline:'Topshirish sanasi',oNotes:'Qo‘shimcha izoh',est:'Taxminiy narx',orderMsg:'Assalomu alaykum! Fazms’da "{name}" xizmatini buyurtma qilmoqchiman.',orderReady:'Buyurtmangiz tayyor',orderReadyText:'Xabarni WhatsApp’da yuboring, narx va to‘lovni o‘sha yerda kelishamiz.',back:'Orqaga',svcEmpty:'Hozircha xizmat yo‘q.',appTag:'Elektron materiallar do‘koni',catalog:'Katalog',sell:'E’lon berish',admin:'Admin',heroTitle:'Kitoblar, PDF, Word va ilmiy maqolalar',heroText:'Materialni tanlang, WhatsApp’da yozing, to‘lovdan so‘ng fayl sizga yuboriladi.',search:'Nomi yoki muallif bo‘yicha qidirish',all:'Barchasi',ebook:'Elektron kitob',article:'Ilmiy maqola',other:'Boshqa',found:'{n} ta material',emptyTitle:'Hozircha material yo‘q',emptyText:'Yangi materiallar qo‘shilganda shu yerda ko‘rinadi.',noMatch:'Qidiruvga mos material topilmadi.',pages:'bet',author:'Muallif',seller:'Sotuvchi',format:'Format',lang:'Til',buy:'WhatsApp orqali sotib olish',buyNote:'Tugma sotuvchining WhatsApp’ini ochadi. To‘lovni qiling, material sizga WhatsApp orqali yuboriladi.',waLabel:'WhatsApp raqami',copy:'Nusxalash',copied:'Nusxalandi',close:'Yopish',sample:'Namuna',buyMsg:'Assalomu alaykum! Fazms ilovasidagi "{title}" ({price}) materialini sotib olmoqchiman.',sellTitle:'Materialingizni soting',sellIntro:'Shaklni to‘ldiring va WhatsApp’da yuboring. To‘lovdan so‘ng e’loningiz katalogda chiqadi, xaridorlar sizga to‘g‘ridan-to‘g‘ri yozadi.',perListing:'har bir e’lon',step1:'Shaklni to‘ldiring',step2:'WhatsApp’da yuboring',step3:'2 ₼ to‘lang, e’lon chiqadi',fTitle:'Material nomi',fAuthor:'Muallif',fType:'Turi',fPrice:'Narxi (₼)',fPages:'Betlar soni',fLang:'Material tili',fDesc:'Qisqacha tavsif',fName:'Ismingiz',fWa:'WhatsApp raqamingiz',optional:'(ixtiyoriy)',sellSubmit:'E’lonni tayyorlash',required:'Bu maydonni to‘ldiring',badWa:'Raqamni davlat kodi bilan yozing, masalan +998 90 123 45 67',sellReadyTitle:'E’loningiz tayyor',sellReadyText:'Xabarni WhatsApp’da yuboring. 2 ₼ to‘lovdan so‘ng e’loningiz chiqariladi.',sendWa:'WhatsApp’da yuborish',copyMsg:'Xabarni nusxalash',editForm:'Shaklni o‘zgartirish',sellMsg:'Assalomu alaykum! Fazms’da e’lon joylashtirmoqchiman (2 ₼).'},
+tr:{services:'Hizmetler',svcTitle:'Siparişle hazırlanan işler',svcIntro:'Hizmeti seçin, formu doldurun ve siparişi WhatsApp’tan gönderin. Son fiyat ve süre işin hacmine göre belirlenir.',order:'Sipariş ver',unit_slide:'slayt',unit_page:'sayfa',minQty:'en az {n} {u}',duration:'Süre',days:'{d} gün',oTopic:'Konu',oField:'Alan / ders',oLang:'İşin dili',oQty_slide:'Slayt sayısı',oQty_page:'Sayfa sayısı',oDeadline:'Teslim tarihi',oNotes:'Ek not',est:'Tahmini fiyat',orderMsg:'Merhaba! Fazms’ta "{name}" hizmetini sipariş etmek istiyorum.',orderReady:'Siparişiniz hazır',orderReadyText:'Mesajı WhatsApp’tan gönderin, fiyatı ve ödemeyi orada konuşalım.',back:'Geri',svcEmpty:'Henüz hizmet yok.',appTag:'Dijital materyal mağazası',catalog:'Katalog',sell:'İlan ver',admin:'Yönetim',heroTitle:'Kitaplar, PDF, Word ve bilimsel makaleler',heroText:'Materyali seçin, WhatsApp’tan yazın, ödemeden sonra dosya size gönderilir.',search:'Ad veya yazar ara',all:'Tümü',ebook:'E-kitap',article:'Bilimsel makale',other:'Diğer',found:'{n} materyal',emptyTitle:'Henüz materyal yok',emptyText:'Yeni materyaller eklendiğinde burada görünecek.',noMatch:'Aramanıza uygun materyal bulunamadı.',pages:'sf.',author:'Yazar',seller:'Satıcı',format:'Biçim',lang:'Dil',buy:'WhatsApp ile satın al',buyNote:'Düğme satıcının WhatsApp’ını açar. Ödemeyi yapın, materyal size WhatsApp ile gönderilecek.',waLabel:'WhatsApp numarası',copy:'Kopyala',copied:'Kopyalandı',close:'Kapat',sample:'Örnek',buyMsg:'Merhaba! Fazms uygulamasındaki "{title}" ({price}) materyalini satın almak istiyorum.',sellTitle:'Materyalinizi satın',sellIntro:'Formu doldurun ve WhatsApp’tan gönderin. Ödemeden sonra ilanınız katalogda yayınlanır, alıcılar doğrudan size yazar.',perListing:'ilan başına',step1:'Formu doldurun',step2:'WhatsApp’tan gönderin',step3:'2 ₼ ödeyin, ilan yayınlanır',fTitle:'Materyalin adı',fAuthor:'Yazar',fType:'Türü',fPrice:'Fiyat (₼)',fPages:'Sayfa sayısı',fLang:'Materyalin dili',fDesc:'Kısa açıklama',fName:'Adınız',fWa:'WhatsApp numaranız',optional:'(isteğe bağlı)',sellSubmit:'İlanı hazırla',required:'Bu alanı doldurun',badWa:'Numarayı ülke koduyla yazın, örn. +90 532 123 45 67',sellReadyTitle:'İlanınız hazır',sellReadyText:'Mesajı WhatsApp’tan gönderin. 2 ₼ ödemeden sonra ilanınız yayınlanacak.',sendWa:'WhatsApp’tan gönder',copyMsg:'Mesajı kopyala',editForm:'Formu düzenle',sellMsg:'Merhaba! Fazms’ta ilan vermek istiyorum (2 ₼).'},
+en:{services:'Services',svcTitle:'Work made to order',svcIntro:'Choose a service, fill in the form and send the order on WhatsApp. The final price and timing depend on the size of the job.',order:'Order',unit_slide:'slide',unit_page:'page',minQty:'minimum {n} {u}s',duration:'Turnaround',days:'{d} days',oTopic:'Topic',oField:'Field / subject',oLang:'Language of the work',oQty_slide:'Number of slides',oQty_page:'Number of pages',oDeadline:'Deadline',oNotes:'Notes',est:'Estimated price',orderMsg:'Hello! I would like to order "{name}" on Fazms.',orderReady:'Your order is ready',orderReadyText:'Send the message on WhatsApp and we will agree on the price and payment there.',back:'Back',svcEmpty:'No services yet.',appTag:'Digital materials store',catalog:'Catalog',sell:'Sell',admin:'Admin',heroTitle:'Books, PDFs, Word files and research papers',heroText:'Pick a material, message on WhatsApp, and the file is sent to you after payment.',search:'Search by title or author',all:'All',ebook:'E-book',article:'Research paper',other:'Other',found:'{n} materials',emptyTitle:'No materials yet',emptyText:'New materials will appear here as they are added.',noMatch:'No materials match your search.',pages:'pp.',author:'Author',seller:'Seller',format:'Format',lang:'Language',buy:'Buy on WhatsApp',buyNote:'The button opens the seller’s WhatsApp. Pay there and the material will be sent to you on WhatsApp.',waLabel:'WhatsApp number',copy:'Copy',copied:'Copied',close:'Close',sample:'Example',buyMsg:'Hello! I would like to buy "{title}" ({price}) on Fazms.',sellTitle:'Sell your material',sellIntro:'Fill in the form and send it on WhatsApp. After payment your listing goes live, and buyers message you directly.',perListing:'per listing',step1:'Fill in the form',step2:'Send it on WhatsApp',step3:'Pay 2 ₼ and it goes live',fTitle:'Title',fAuthor:'Author',fType:'Type',fPrice:'Price (₼)',fPages:'Number of pages',fLang:'Language of the material',fDesc:'Short description',fName:'Your name',fWa:'Your WhatsApp number',optional:'(optional)',sellSubmit:'Prepare listing',required:'Fill in this field',badWa:'Include the country code, e.g. +44 7700 900123',sellReadyTitle:'Your listing is ready',sellReadyText:'Send the message on WhatsApp. Your listing goes live after the 2 ₼ payment.',sendWa:'Send on WhatsApp',copyMsg:'Copy message',editForm:'Edit form',sellMsg:'Hello! I would like to post a listing on Fazms (2 ₼).'},
+ru:{services:'Услуги',svcTitle:'Работы на заказ',svcIntro:'Выберите услугу, заполните форму и отправьте заказ в WhatsApp. Итоговая цена и срок зависят от объёма работы.',order:'Заказать',unit_slide:'слайд',unit_page:'стр.',minQty:'минимум {n} {u}',duration:'Срок',days:'{d} дн.',oTopic:'Тема',oField:'Область / предмет',oLang:'Язык работы',oQty_slide:'Количество слайдов',oQty_page:'Количество страниц',oDeadline:'Срок сдачи',oNotes:'Комментарий',est:'Примерная цена',orderMsg:'Здравствуйте! Хочу заказать услугу «{name}» в Fazms.',orderReady:'Заказ готов',orderReadyText:'Отправьте сообщение в WhatsApp, там договоримся о цене и оплате.',back:'Назад',svcEmpty:'Пока нет услуг.',appTag:'Магазин электронных материалов',catalog:'Каталог',sell:'Разместить',admin:'Админ',heroTitle:'Книги, PDF, Word и научные статьи',heroText:'Выберите материал, напишите в WhatsApp, после оплаты файл отправят вам.',search:'Поиск по названию или автору',all:'Все',ebook:'Эл. книга',article:'Научная статья',other:'Другое',found:'Материалов: {n}',emptyTitle:'Пока нет материалов',emptyText:'Новые материалы появятся здесь после добавления.',noMatch:'По вашему запросу ничего не найдено.',pages:'стр.',author:'Автор',seller:'Продавец',format:'Формат',lang:'Язык',buy:'Купить через WhatsApp',buyNote:'Кнопка открывает WhatsApp продавца. Оплатите, и материал отправят вам в WhatsApp.',waLabel:'Номер WhatsApp',copy:'Копировать',copied:'Скопировано',close:'Закрыть',sample:'Пример',buyMsg:'Здравствуйте! Хочу купить материал «{title}» ({price}) в приложении Fazms.',sellTitle:'Продайте свой материал',sellIntro:'Заполните форму и отправьте её в WhatsApp. После оплаты объявление появится в каталоге, и покупатели будут писать вам напрямую.',perListing:'за объявление',step1:'Заполните форму',step2:'Отправьте в WhatsApp',step3:'Оплатите 2 ₼, и объявление опубликуют',fTitle:'Название',fAuthor:'Автор',fType:'Тип',fPrice:'Цена (₼)',fPages:'Количество страниц',fLang:'Язык материала',fDesc:'Краткое описание',fName:'Ваше имя',fWa:'Ваш номер WhatsApp',optional:'(необязательно)',sellSubmit:'Подготовить объявление',required:'Заполните это поле',badWa:'Укажите код страны, напр. +7 900 123 45 67',sellReadyTitle:'Объявление готово',sellReadyText:'Отправьте сообщение в WhatsApp. После оплаты 2 ₼ объявление будет опубликовано.',sendWa:'Отправить в WhatsApp',copyMsg:'Копировать сообщение',editForm:'Изменить форму',sellMsg:'Здравствуйте! Хочу разместить объявление в Fazms (2 ₼).'}
+};
+var ICONS={
+ search:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+ catalog:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M10 4h4v16h-4z"/><path d="m15 5.2 3.6-1 2.6 15-3.6 1z"/></svg>',
+ sell:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15h6"/></svg>',
+ admin:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+ services:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 4.5 5 5L9 20H4v-5z"/><path d="m12.5 6.5 5 5"/></svg>',
+ wa:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c.3 2 2 4 4.5 5l1.2-1.2 2 1-.3 1.4c-3.7.5-8-3.6-8-7.2l1.4-.4 1 2z" stroke-width="1.4"/></svg>'
+};
+var RESET=':root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}img{max-width:100%}[hidden]{display:none!important}';
+
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
+var state; try{state=JSON.parse(document.getElementById('fz-data').textContent)}catch(e){state={items:[]}}
+if(!state||!Array.isArray(state.items))state={items:[]};
+var lang=ls('fz-lang'); if(LANGS.indexOf(lang)<0){var nl=(navigator.language||'').slice(0,2);lang=LANGS.indexOf(nl)>=0?nl:'az'}
+var dl=null, curTab='catalog', tab=ss('fz-tab')||'catalog', filter='all', q='', canEdit=false, art=null, busy=false, sheetId=null;
+var sell={draft:{type:'pdf'},errors:{},done:false};
+var adm={draft:{type:'pdf',own:true},errors:{},editing:null,confirm:null};
+var app=document.getElementById('app');
+
+function t(k,vars){var s=(T[lang]&&T[lang][k]!=null)?T[lang][k]:(T.az[k]!=null?T.az[k]:k);if(vars)for(var v in vars)s=s.split('{'+v+'}').join(vars[v]);return s}
+function h(tag,props){var el=document.createElement(tag);if(props)for(var k in props){var v=props[k];if(v==null||v===false)continue;if(k==='class')el.className=v;else if(k==='html')el.innerHTML=v;else if(k.slice(0,2)==='on')el.addEventListener(k.slice(2),v);else if(k==='value')el.value=v;else if(k==='checked')el.checked=!!v;else el.setAttribute(k,v===true?'':v)}
+ for(var i=2;i<arguments.length;i++)add(el,arguments[i]);return el}
+function add(el,c){if(c==null||c===false)return;if(Array.isArray(c)){c.forEach(function(x){add(el,x)});return}el.append(c.nodeType?c:document.createTextNode(String(c)))}
+function digits(s){return String(s||'').replace(/\D/g,'')}
+function money(p){var n=Number(p)||0;return (Math.round(n*100)/100).toString().replace('.',',')+' ₼'}
+function tx(v){return v&&typeof v==='object'?(v[lang]||v.az||''):(v||'')}
+function svcPrice(sv){return money(sv.price)+(sv.unit?' / '+t('unit_'+sv.unit):'')}
+function svcs(){return Array.isArray(state.services)?state.services:[]}
+function typeOf(it){return TYPES.indexOf(it.type)>=0?it.type:'other'}
+function sellerWa(it){return it.own?WA_OWNER:digits(it.wa)}
+function sellerShow(it){if(it.own)return WA_OWNER_SHOW;var d=digits(it.wa);return d?'+'+d:''}
+function waLink(num,text){return 'https://wa.me/'+num+'?text='+encodeURIComponent(text)}
+
+function cover(it,opts){var ty=typeOf(it);return h('div',{class:'cover t-'+ty,'aria-hidden':'true'},opts&&opts.tiny?null:h('span',{class:'fmt'},t(ty)),opts&&opts.tiny?null:h('span',{class:'ct'},it.title))}
+
+var toastTimer;
+function toast(msg){var old=document.querySelector('.toast');if(old)old.remove();var el=h('div',{class:'toast',role:'status'},msg);document.body.append(el);clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.remove()},2600)}
+
+function copyText(text,btn,fallbackEl){var done=function(){var o=btn.textContent;btn.textContent=t('copied');setTimeout(function(){btn.textContent=o},1500)};
+ try{navigator.clipboard.writeText(text).then(done,function(){sel()})}catch(e){sel()}
+ function sel(){if(fallbackEl){fallbackEl.focus();if(fallbackEl.select)fallbackEl.select();else{var r=document.createRange();r.selectNodeContents(fallbackEl);var s=getSelection();s.removeAllRanges();s.addRange(r)}}}}
+
+/* ---------- header / nav ---------- */
+function header(){
+ return h('header',{class:'top gut'},h('div',{class:'inner'},
+  h('div',{class:'brand'},h('span',{class:'mark'},'F'),h('div',null,h('b',null,'Fazms'),h('small',null,t('appTag')))),
+  h('div',{class:'langs',role:'group','aria-label':'Language'},LANGS.map(function(l){return h('button',{type:'button','aria-pressed':String(l===lang),onclick:function(){lang=l;ls('fz-lang',l);document.documentElement.lang=l;render()}},l.toUpperCase())}))
+ ));
+}
+function nav(){
+ var tabs=['catalog','services','sell'];if(canEdit)tabs.push('admin');
+ return h('nav',{class:'nav'},h('div',{class:'inner'},tabs.map(function(k){return h('button',{type:'button','aria-current':curTab===k?'page':null,onclick:function(){tab=k;ss('fz-tab',k);render();window.scrollTo(0,0)}},h('span',{html:ICONS[k]}),t(k))})));
+}
+
+/* ---------- catalog ---------- */
+var listEl,countEl;
+function catalog(){
+ listEl=h('div');countEl=h('div',{class:'count'});
+ var m=h('main',{class:'gut'},h('div',{class:'inner stack'},
+  h('div',null,h('h1',null,t('heroTitle')),h('p',{class:'lead'},t('heroText'))),
+  h('label',{class:'search'},h('span',{html:ICONS.search}),h('input',{id:'fz-search',type:'search',placeholder:t('search'),value:q,'aria-label':t('search'),oninput:function(e){q=e.target.value;updateList()}})),
+  h('div',{class:'chips',role:'group'},['all'].concat(TYPES).map(function(k){return h('button',{type:'button',class:'chip','aria-pressed':String(filter===k),onclick:function(){filter=k;render()}},t(k))})),
+  countEl,listEl));
+ updateList();return m;
+}
+function updateList(){
+ var qq=q.trim().toLowerCase();
+ var items=state.items.filter(function(it){if(filter!=='all'&&typeOf(it)!==filter)return false;if(!qq)return true;return (String(it.title||'')+' '+String(it.author||'')).toLowerCase().indexOf(qq)>=0}).slice().reverse();
+ countEl.textContent=state.items.length?t('found',{n:items.length}):'';
+ if(!state.items.length){listEl.replaceChildren(h('div',{class:'empty'},h('h3',null,t('emptyTitle')),h('p',{class:'note'},t('emptyText'))));return}
+ if(!items.length){listEl.replaceChildren(h('div',{class:'empty'},h('p',{class:'note'},t('noMatch'))));return}
+ listEl.replaceChildren(h('div',{class:'grid'},items.map(function(it){
+  return h('button',{type:'button',class:'card',onclick:function(){sheetId=it.id;renderSheet()}},cover(it),
+   h('span',{class:'ti'},it.title),h('span',{class:'au'},it.author||''),
+   h('span',{class:'row'},h('span',{class:'price'},money(it.price)),it.sample?h('span',{class:'badge'},t('sample')):null));
+ })));
+}
+
+/* ---------- detail sheet ---------- */
+function renderSheet(){
+ var old=document.querySelector('.scrim');if(old)old.remove();
+ var it=state.items.find(function(x){return x.id===sheetId});if(!it){sheetId=null;return}
+ var close=function(){sheetId=null;var s=document.querySelector('.scrim');if(s)s.remove();document.removeEventListener('keydown',esc)};
+ var esc=function(e){if(e.key==='Escape')close()};document.addEventListener('keydown',esc);
+ var num=sellerWa(it),show=sellerShow(it);var numEl=h('span',null,show);var cb=h('button',{type:'button',class:'btn btn-ghost btn-small'},t('copy'));cb.onclick=function(){copyText(show,cb,numEl)};
+ var meta=h('dl',{class:'meta'});
+ function mrow(k,v){if(v==null||v==='')return;add(meta,[h('dt',null,k),h('dd',null,v)])}
+ mrow(t('author'),it.author);mrow(t('format'),t(typeOf(it)));mrow(t('pages'),it.pages?String(it.pages):'');mrow(t('lang'),it.lang);mrow(t('seller'),it.own?'Fazms':(it.seller||''));
+ var sheet=h('div',{class:'sheet',role:'dialog','aria-modal':'true','aria-label':it.title},
+  h('button',{type:'button',class:'x','aria-label':t('close'),onclick:close},'×'),h('div',{class:'grab'}),
+  h('div',{class:'stack'},
+   h('div',{class:'sheet-head'},cover(it),h('div',{class:'stack',style:'gap:10px;min-width:0'},it.sample?h('span',{class:'badge',style:'align-self:flex-start'},t('sample')):null,h('h2',null,it.title),meta)),
+   it.desc?h('p',{class:'desc'},it.desc):null,
+   h('div',{class:'big-price'},money(it.price)),
+   num?h('a',{class:'btn btn-wa block',href:waLink(num,t('buyMsg',{title:it.title,price:money(it.price)})),target:'_blank',rel:'noopener'},h('span',{html:ICONS.wa}),t('buy')):null,
+   h('p',{class:'note'},t('buyNote')),
+   show?h('div',{class:'waline'},h('div',null,h('div',{class:'note'},t('waLabel')),numEl),cb):null));
+ var scrim=h('div',{class:'scrim',onclick:function(e){if(e.target===scrim)close()}},sheet);
+ document.body.append(scrim);sheet.querySelector('.x').focus();
+}
+
+/* ---------- shared form helpers ---------- */
+function field(o){ // o:{id,label,opt,full,el,err}
+ return h('div',{class:'f'+(o.full?' full':'')},h('label',{for:o.id},o.label,o.opt?h('em',null,' '+t('optional')):null),o.el,o.err?h('span',{class:'err',id:o.id+'-err'},o.err):null);
+}
+function inp(id,draft,key,errs,attrs){var a={id:id,value:draft[key]==null?'':draft[key],oninput:function(e){draft[key]=e.target.value}};for(var k in attrs)a[k]=attrs[k];if(errs&&errs[key]){a['aria-invalid']='true';a['aria-describedby']=id+'-err'}return h(attrs&&attrs.tag||'input',a)}
+function typeSelect(id,draft){return h('select',{id:id,onchange:function(e){draft.type=e.target.value}},TYPES.map(function(k){var o=h('option',{value:k},t(k));if(draft.type===k)o.selected=true;return o}))}
+
+/* ---------- services ---------- */
+var ord=null;
+function servicesView(){
+ var list=svcs();
+ return h('main',{class:'gut'},h('div',{class:'inner stack'},
+  h('div',null,h('h1',null,t('svcTitle')),h('p',{class:'lead'},t('svcIntro'))),
+  list.length?h('div',{class:'svcs'},list.map(function(sv){
+   return h('article',{class:'svc'},
+    h('div',{class:'top2'},h('h3',null,tx(sv.name)),h('span',{class:'pr'},svcPrice(sv))),
+    sv.desc?h('p',{class:'note'},tx(sv.desc)):null,
+    h('div',{class:'facts'},sv.days?h('span',null,t('duration')+': '+t('days',{d:sv.days})):null,sv.unit&&sv.min>1?h('span',null,t('minQty',{n:sv.min,u:t('unit_'+sv.unit)})):null),
+    h('button',{type:'button',class:'btn btn-primary btn-small',style:'align-self:flex-start',onclick:function(){ord={id:sv.id,draft:{},errors:{},done:false};renderOrder()}},t('order')));
+  })):h('div',{class:'empty'},h('p',{class:'note'},t('svcEmpty')))));
+}
+function orderEstimate(sv,d){if(!sv.unit)return sv.price;var q=Number(digits(d.qty));if(!q)return null;return Math.max(q,sv.min||0)*sv.price}
+function orderMessage(sv,d){
+ var L=[t('orderMsg',{name:tx(sv.name)}),'',t('oTopic')+': '+d.topic];
+ if(d.field)L.push(t('oField')+': '+d.field);if(d.lng)L.push(t('oLang')+': '+d.lng);
+ if(sv.unit&&d.qty)L.push(t('oQty_'+sv.unit)+': '+digits(d.qty));if(d.deadline)L.push(t('oDeadline')+': '+d.deadline);if(d.notes)L.push(t('oNotes')+': '+d.notes);
+ var e=orderEstimate(sv,d);if(e!=null)L.push(t('est')+': '+money(e));
+ L.push(t('fName')+': '+d.name);return L.join('\n');
+}
+function renderOrder(){
+ var old=document.querySelector('.scrim');if(old)old.remove();
+ if(!ord)return;var sv=svcs().find(function(x){return x.id===ord.id});if(!sv){ord=null;return}
+ var d=ord.draft,e=ord.errors;
+ var close=function(){ord=null;var s=document.querySelector('.scrim');if(s)s.remove();document.removeEventListener('keydown',esc)};
+ var esc=function(ev){if(ev.key==='Escape')close()};document.addEventListener('keydown',esc);
+ var body;
+ if(ord.done){
+  var msg=orderMessage(sv,d);var ta=h('textarea',{class:'msg',id:'ord-msg',readonly:true,'aria-label':t('copyMsg')});ta.value=msg;
+  var cb=h('button',{type:'button',class:'btn btn-ghost'},t('copyMsg'));cb.onclick=function(){copyText(msg,cb,ta)};
+  var on=h('span',null,WA_OWNER_SHOW);var cn=h('button',{type:'button',class:'btn btn-ghost btn-small'},t('copy'));cn.onclick=function(){copyText(WA_OWNER_SHOW,cn,on)};
+  body=h('div',{class:'stack'},h('div',null,h('h2',null,t('orderReady')),h('p',{class:'lead'},t('orderReadyText'))),ta,
+   h('div',{class:'actions'},h('a',{class:'btn btn-wa',href:waLink(WA_OWNER,msg),target:'_blank',rel:'noopener'},h('span',{html:ICONS.wa}),t('sendWa')),cb),
+   h('div',{class:'waline'},h('div',null,h('div',{class:'note'},t('waLabel')),on),cn),
+   h('button',{type:'button',class:'btn btn-ghost btn-small',style:'align-self:flex-start',onclick:function(){ord.done=false;renderOrder()}},t('back')));
+ }else{
+  var estEl=h('b');var upd=function(){var v=orderEstimate(sv,d);estEl.textContent=v==null?'—':money(v)};upd();
+  var qtyInp=sv.unit?inp('ord-qty',d,'qty',e,{inputmode:'numeric',placeholder:String(sv.min||1)}):null;if(qtyInp)qtyInp.addEventListener('input',upd);
+  body=h('form',{class:'form',novalidate:true,onsubmit:function(ev){ev.preventDefault();
+    var er={};if(!String(d.topic||'').trim())er.topic=t('required');if(!String(d.name||'').trim())er.name=t('required');
+    ord.errors=er;if(Object.keys(er).length){renderOrder();var f=document.querySelector('.sheet [aria-invalid="true"]');if(f)f.focus();return}
+    ord.done=true;renderOrder()}},
+   h('div',{class:'f full'},h('h2',null,tx(sv.name)),h('p',{class:'note',style:'margin-top:4px'},svcPrice(sv)+(sv.days?' · '+t('days',{d:sv.days}):''))),
+   field({id:'ord-topic',label:t('oTopic'),full:true,el:inp('ord-topic',d,'topic',e,{maxlength:'200'}),err:e.topic}),
+   field({id:'ord-field',label:t('oField'),opt:true,el:inp('ord-field',d,'field',e,{maxlength:'80'})}),
+   field({id:'ord-lng',label:t('oLang'),opt:true,el:inp('ord-lng',d,'lng',e,{maxlength:'40'})}),
+   sv.unit?field({id:'ord-qty',label:t('oQty_'+sv.unit),el:qtyInp}):null,
+   field({id:'ord-deadline',label:t('oDeadline'),opt:true,el:inp('ord-deadline',d,'deadline',e,{type:'date'})}),
+   field({id:'ord-notes',label:t('oNotes'),opt:true,full:true,el:inp('ord-notes',d,'notes',e,{tag:'textarea',maxlength:'600'})}),
+   field({id:'ord-name',label:t('fName'),full:true,el:inp('ord-name',d,'name',e,{autocomplete:'name',maxlength:'80'}),err:e.name}),
+   h('div',{class:'f full'},h('div',{class:'est'},h('span',null,t('est')),estEl)),
+   h('div',{class:'f full'},h('button',{type:'submit',class:'btn btn-primary block'},t('order'))));
+ }
+ var sheet=h('div',{class:'sheet',role:'dialog','aria-modal':'true','aria-label':tx(sv.name)},
+  h('button',{type:'button',class:'x','aria-label':t('close'),onclick:close},'×'),h('div',{class:'grab'}),body);
+ var scrim=h('div',{class:'scrim',onclick:function(ev){if(ev.target===scrim)close()}},sheet);
+ document.body.append(scrim);
+}
+
+/* ---------- sell ---------- */
+function sellMessage(d){
+ var L=[t('sellMsg'),'',t('fTitle')+': '+d.title,t('fType')+': '+t(d.type||'other'),t('fPrice')+': '+money(d.price)];
+ if(d.author)L.push(t('fAuthor')+': '+d.author);if(d.pages)L.push(t('fPages')+': '+d.pages);if(d.lang)L.push(t('fLang')+': '+d.lang);if(d.desc)L.push(t('fDesc')+': '+d.desc);
+ L.push(t('fName')+': '+d.name,t('fWa')+': +'+digits(d.wa));return L.join('\n');
+}
+function sellView(){
+ var d=sell.draft,e=sell.errors;
+ var intro=h('div',{class:'stack',style:'gap:12px'},h('div',null,h('h1',null,t('sellTitle')),h('p',{class:'lead'},t('sellIntro'))),
+  h('div',{class:'fee'},FEE,h('span',{style:'font-family:var(--f-body);font-weight:500;font-size:13px;color:var(--muted)'},t('perListing'))),
+  h('ol',{class:'steps'},h('li',null,t('step1')),h('li',null,t('step2')),h('li',null,t('step3'))));
+ if(sell.done){
+  var msg=sellMessage(d);var ta=h('textarea',{class:'msg',id:'sell-msg',readonly:true,'aria-label':t('copyMsg')});ta.value=msg;
+  var cb=h('button',{type:'button',class:'btn btn-ghost'},t('copyMsg'));cb.onclick=function(){copyText(msg,cb,ta)};
+  var on=h('span',null,WA_OWNER_SHOW);var cn=h('button',{type:'button',class:'btn btn-ghost btn-small'},t('copy'));cn.onclick=function(){copyText(WA_OWNER_SHOW,cn,on)};
+  return h('main',{class:'gut'},h('div',{class:'inner stack'},intro,h('section',{class:'panel stack'},
+   h('div',null,h('h2',null,t('sellReadyTitle')),h('p',{class:'lead'},t('sellReadyText'))),ta,
+   h('div',{class:'actions'},h('a',{class:'btn btn-wa',href:waLink(WA_OWNER,msg),target:'_blank',rel:'noopener'},h('span',{html:ICONS.wa}),t('sendWa')),cb),
+   h('div',{class:'waline'},h('div',null,h('div',{class:'note'},t('waLabel')),on),cn),
+   h('button',{type:'button',class:'btn btn-ghost btn-small',style:'align-self:flex-start',onclick:function(){sell.done=false;render()}},t('editForm')))));
+ }
+ var form=h('form',{class:'form',novalidate:true,onsubmit:function(ev){ev.preventDefault();
+   var er={};if(!String(d.title||'').trim())er.title=t('required');if(!(Number(String(d.price||'').replace(',','.'))>0))er.price=t('required');
+   if(!String(d.name||'').trim())er.name=t('required');if(digits(d.wa).length<9)er.wa=t('badWa');
+   sell.errors=er;if(Object.keys(er).length){render();var f=document.querySelector('[aria-invalid="true"]');if(f)f.focus();return}
+   d.price=Number(String(d.price).replace(',','.'));sell.done=true;render();window.scrollTo(0,0)}},
+  field({id:'sell-title',label:t('fTitle'),full:true,el:inp('sell-title',d,'title',e,{maxlength:'140'}),err:e.title}),
+  field({id:'sell-type',label:t('fType'),el:typeSelect('sell-type',d)}),
+  field({id:'sell-price',label:t('fPrice'),el:inp('sell-price',d,'price',e,{inputmode:'decimal'}),err:e.price}),
+  field({id:'sell-author',label:t('fAuthor'),opt:true,el:inp('sell-author',d,'author',e,{maxlength:'100'})}),
+  field({id:'sell-pages',label:t('fPages'),opt:true,el:inp('sell-pages',d,'pages',e,{inputmode:'numeric'})}),
+  field({id:'sell-lang',label:t('fLang'),opt:true,full:true,el:inp('sell-lang',d,'lang',e,{maxlength:'60'})}),
+  field({id:'sell-desc',label:t('fDesc'),opt:true,full:true,el:inp('sell-desc',d,'desc',e,{tag:'textarea',maxlength:'600'})}),
+  field({id:'sell-name',label:t('fName'),el:inp('sell-name',d,'name',e,{autocomplete:'name',maxlength:'80'}),err:e.name}),
+  field({id:'sell-wa',label:t('fWa'),el:inp('sell-wa',d,'wa',e,{type:'tel',autocomplete:'tel',placeholder:'+994 …'}),err:e.wa}),
+  h('div',{class:'f full'},h('button',{type:'submit',class:'btn btn-primary block'},t('sellSubmit'))));
+ return h('main',{class:'gut'},h('div',{class:'inner stack'},intro,h('section',{class:'panel'},form)));
+}
+
+/* ---------- admin ---------- */
+function buildDoc(data){
+ var json=JSON.stringify(data).replace(/</g,'\\u003c');
+ var css=document.getElementById('fz-style').textContent, js=document.getElementById('fz-app').textContent;
+ var S='script';
+ return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+RESET+'</style></head><body>'
+  +'<title>Fazms</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">'
+  +'<style id="fz-style">'+css+'</style><div id="app"></div>'
+  +'<'+S+' type="application/json" id="fz-data">'+json+'</'+S+'>'
+  +'<'+S+' id="fz-app">'+js+'</'+S+'>'
+  +'</body></html>';
+}
+function persist(items,services){
+ if(!art){toast(t('saveErr'));return}
+ busy=true;render();ss('fz-tab','admin');ss('fz-toast',t('admSaved'));
+ art.publish(buildDoc({items:items,services:services||svcs()})).catch(function(e){
+  busy=false;ss('fz-toast',null);var c=e&&e.code;
+  if(c==='conflict')return;
+  if(['not_writer','not_granted','not_declared','consent_required','capability_disabled','capability_removed'].indexOf(c)>=0){canEdit=false;tab='catalog';ss('fz-tab','catalog');toast(t('readonly'))}
+  else toast(t('saveErr'));
+  render();
+ });
+}
+var asv={draft:{unit:''},errors:{},editing:null,confirm:null,orig:null};
+function adminServices(){
+ var d=asv.draft,e=asv.errors;
+ var unitSel=h('select',{id:'asv-unit',onchange:function(ev){d.unit=ev.target.value;renderKeep()}},[['',t('unit_none')],['slide',t('unit_slide')],['page',t('unit_page')]].map(function(o){var op=h('option',{value:o[0]},o[1]);if((d.unit||'')===o[0])op.selected=true;return op}));
+ var form=h('form',{class:'form',novalidate:true,onsubmit:function(ev){ev.preventDefault();if(busy)return;
+   var er={};if(!String(d.name||'').trim())er.name=t('required');var pr=Number(String(d.price==null?'':d.price).replace(',','.'));if(!(pr>=0)||String(d.price==null?'':d.price).trim()==='')er.price=t('required');
+   asv.errors=er;if(Object.keys(er).length){renderKeep();return}
+   var o=asv.orig||{};
+   var sv={id:asv.editing||('v'+Date.now().toString(36)),price:pr,unit:d.unit||null,min:d.unit?(Number(digits(d.min))||1):0,days:String(d.days||'').trim(),
+    name:(o.name&&typeof o.name==='object'&&d.name===tx(o.name))?o.name:String(d.name).trim(),
+    desc:(o.desc&&typeof o.desc==='object'&&d.desc===tx(o.desc))?o.desc:String(d.desc||'').trim()};
+   var list=svcs().slice();var i=list.findIndex(function(x){return x.id===sv.id});if(i>=0)list[i]=sv;else list.push(sv);
+   persist(state.items,list)}},
+  field({id:'asv-name',label:t('admSvcName'),full:true,el:inp('asv-name',d,'name',e,{maxlength:'120'}),err:e.name}),
+  field({id:'asv-price',label:t('fPrice'),el:inp('asv-price',d,'price',e,{inputmode:'decimal'}),err:e.price}),
+  field({id:'asv-unit',label:t('admSvcUnit'),el:unitSel}),
+  d.unit?field({id:'asv-min',label:t('admSvcMin'),el:inp('asv-min',d,'min',e,{inputmode:'numeric'})}):null,
+  field({id:'asv-days',label:t('admSvcDays'),el:inp('asv-days',d,'days',e,{maxlength:'20'})}),
+  field({id:'asv-desc',label:t('admSvcDesc'),opt:true,full:true,el:inp('asv-desc',d,'desc',e,{tag:'textarea',maxlength:'400'})}),
+  h('div',{class:'f full'},h('div',{class:'actions'},
+   h('button',{type:'submit',class:'btn btn-primary',disabled:busy},busy?t('admSaving'):t('admSave')),
+   asv.editing?h('button',{type:'button',class:'btn btn-ghost',disabled:busy,onclick:function(){asv.editing=null;asv.orig=null;asv.draft={unit:''};asv.errors={};renderKeep()}},t('admCancel')):null)));
+ var list=h('div',{class:'alist'});
+ svcs().forEach(function(sv){var confirming=asv.confirm===sv.id;
+  add(list,h('div',{class:'aitem',style:'grid-template-columns:minmax(0,1fr) auto'},
+   h('div',{style:'min-width:0'},h('div',{class:'ti'},tx(sv.name)),h('div',{class:'sub'},svcPrice(sv)+(sv.days?' · '+t('days',{d:sv.days}):''))),
+   h('div',{class:'acts'},
+    h('button',{type:'button',class:'btn btn-ghost btn-small',disabled:busy,onclick:function(){asv.editing=sv.id;asv.orig=sv;asv.confirm=null;asv.errors={};asv.draft={name:tx(sv.name),desc:tx(sv.desc),price:sv.price,unit:sv.unit||'',min:sv.min||'',days:sv.days||''};render();var n=document.getElementById('asv-name');if(n)n.scrollIntoView({block:'center'})}},t('admEditBtn')),
+    h('button',{type:'button',class:'btn btn-danger btn-small',disabled:busy,onclick:function(){if(!confirming){asv.confirm=sv.id;renderKeep();return}persist(state.items,svcs().filter(function(x){return x.id!==sv.id}))}},confirming?t('admConfirm'):t('admDelete')))));
+ });
+ return h('section',{class:'panel stack'},h('h2',null,t('admSvcTitle')),h('h3',null,asv.editing?t('admSvcEdit'):t('admSvcAdd')),form,list);
+}
+function renderKeep(){var y=window.scrollY;render();window.scrollTo(0,y)}
+function adminView(){
+ var d=adm.draft,e=adm.errors;
+ var form=h('form',{class:'form',novalidate:true,onsubmit:function(ev){ev.preventDefault();if(busy)return;
+   var er={};if(!String(d.title||'').trim())er.title=t('required');var pr=Number(String(d.price==null?'':d.price).replace(',','.'));if(!(pr>=0)||String(d.price==null?'':d.price).trim()==='')er.price=t('required');
+   if(!d.own){if(!String(d.seller||'').trim())er.seller=t('required');if(digits(d.wa).length<9)er.wa=t('badWa')}
+   adm.errors=er;if(Object.keys(er).length){render();return}
+   var item={id:adm.editing||('m'+Date.now().toString(36)),own:!!d.own,type:typeOf(d),title:String(d.title).trim(),author:String(d.author||'').trim(),price:pr,
+    pages:d.pages?Number(digits(d.pages))||'':'',lang:String(d.lang||'').trim(),desc:String(d.desc||'').trim()};
+   if(!item.own){item.seller=String(d.seller).trim();item.wa=digits(d.wa)}
+   var items=state.items.slice();var i=items.findIndex(function(x){return x.id===item.id});if(i>=0)items[i]=item;else items.push(item);
+   persist(items)}},
+  h('div',{class:'f full'},h('label',{class:'check',for:'adm-own'},h('input',{type:'checkbox',id:'adm-own',checked:d.own,onchange:function(ev){d.own=ev.target.checked;render()}}),h('span',null,t('admOwn')))),
+  field({id:'adm-title',label:t('fTitle'),full:true,el:inp('adm-title',d,'title',e,{maxlength:'140'}),err:e.title}),
+  field({id:'adm-type',label:t('fType'),el:typeSelect('adm-type',d)}),
+  field({id:'adm-price',label:t('fPrice'),el:inp('adm-price',d,'price',e,{inputmode:'decimal'}),err:e.price}),
+  field({id:'adm-author',label:t('fAuthor'),opt:true,el:inp('adm-author',d,'author',e,{maxlength:'100'})}),
+  field({id:'adm-pages',label:t('fPages'),opt:true,el:inp('adm-pages',d,'pages',e,{inputmode:'numeric'})}),
+  field({id:'adm-lang',label:t('fLang'),opt:true,full:true,el:inp('adm-lang',d,'lang',e,{maxlength:'60'})}),
+  field({id:'adm-desc',label:t('fDesc'),opt:true,full:true,el:inp('adm-desc',d,'desc',e,{tag:'textarea',maxlength:'600'})}),
+  d.own?null:field({id:'adm-seller',label:t('admSellerName'),el:inp('adm-seller',d,'seller',e,{maxlength:'80'}),err:e.seller}),
+  d.own?null:field({id:'adm-wa',label:t('admSellerWa'),el:inp('adm-wa',d,'wa',e,{type:'tel',placeholder:'+994 …'}),err:e.wa}),
+  h('div',{class:'f full'},h('div',{class:'actions'},
+   h('button',{type:'submit',class:'btn btn-primary',disabled:busy},busy?t('admSaving'):t('admSave')),
+   adm.editing?h('button',{type:'button',class:'btn btn-ghost',disabled:busy,onclick:function(){adm.editing=null;adm.draft={type:'pdf',own:true};adm.errors={};render()}},t('admCancel')):null)));
+ var list=h('div',{class:'alist'});
+ var items=state.items.slice().reverse();
+ if(!items.length)add(list,h('p',{class:'note'},t('admNone')));
+ items.forEach(function(it){
+  var confirming=adm.confirm===it.id;
+  add(list,h('div',{class:'aitem'},cover(it,{tiny:true}),
+   h('div',{style:'min-width:0'},h('div',{class:'ti'},it.title),h('div',{class:'sub'},money(it.price)+' · '+t(typeOf(it))+' · '+(it.own?t('mine'):(it.seller||'')+' +'+digits(it.wa))+(it.sample?' · '+t('sample'):''))),
+   h('div',{class:'acts'},
+    h('button',{type:'button',class:'btn btn-ghost btn-small',disabled:busy,onclick:function(){adm.editing=it.id;adm.confirm=null;adm.errors={};adm.draft={own:!!it.own,type:typeOf(it),title:it.title,author:it.author||'',price:it.price,pages:it.pages||'',lang:it.lang||'',desc:it.desc||'',seller:it.seller||'',wa:it.wa?'+'+it.wa:''};render();window.scrollTo(0,0)}},t('admEditBtn')),
+    h('button',{type:'button',class:'btn btn-danger btn-small',disabled:busy,onclick:function(){if(!confirming){adm.confirm=it.id;render();return}persist(state.items.filter(function(x){return x.id!==it.id}))}},confirming?t('admConfirm'):t('admDelete')))));
+ });
+ var hasSamples=state.items.some(function(x){return x.sample});
+ return h('main',{class:'gut'},h('div',{class:'inner stack'},
+  h('div',null,h('h1',null,t('admTitle')),h('p',{class:'lead'},t('admText'))),
+  h('section',{class:'panel stack'},h('h2',null,adm.editing?t('admEdit'):t('admAdd')),form),
+  dl?h('section',{class:'panel stack'},h('div',null,h('h2',null,t('admExportTitle')),h('p',{class:'lead'},t('admExportText'))),
+   h('button',{type:'button',class:'btn btn-primary',style:'align-self:flex-start',disabled:busy,onclick:function(){
+    dl.save({filename:'index.html',data:buildDoc({items:state.items,services:svcs()})}).then(function(r){if(r&&r.status==='saved')toast(t('admExportOk'))},function(e){var c=e&&e.code;if(c==='declined'||c==='rate_limited')return;toast(t('admExportNo'))})}},t('admExportBtn'))):null,
+  adminServices(),
+  h('section',{class:'panel stack'},h('h2',null,t('admList')),
+   hasSamples?h('div',{class:'ro stack',style:'gap:10px'},t('admSampleNote'),h('button',{type:'button',class:'btn btn-danger btn-small',style:'align-self:flex-start',disabled:busy,onclick:function(){persist(state.items.filter(function(x){return !x.sample}))}},t('admRemoveSamples'))):null,
+   list)));
+}
+
+/* ---------- render ---------- */
+function render(){
+ document.documentElement.lang=lang;
+ curTab=(tab==='admin'&&!canEdit)?'catalog':tab;
+ var focusId=document.activeElement&&document.activeElement.id,selS,selE;
+ try{selS=document.activeElement.selectionStart;selE=document.activeElement.selectionEnd}catch(e){}
+ var main=curTab==='sell'?sellView():curTab==='services'?servicesView():curTab==='admin'?adminView():catalog();
+ app.replaceChildren(header(),main,nav());
+ if(sheetId)renderSheet();else if(ord)renderOrder();
+ if(focusId){var f=document.getElementById(focusId);if(f&&f!==document.activeElement){f.focus();try{if(selS!=null)f.setSelectionRange(selS,selE)}catch(e){}}}
+}
+render();
+var pending=ss('fz-toast');if(pending){ss('fz-toast',null);setTimeout(function(){toast(pending)},300)}
+
+if(window.claude&&window.claude.use){
+ Promise.all([window.claude.use('artifact'),window.claude.use('user'),window.claude.use('downloads')]).then(function(r){
+  art=r[0];var u=r[1];dl=r[2];if(!art||!u)return;
+  return u.canEdit().then(function(ok){canEdit=!!ok;render()});
+ }).catch(function(){});
+}
+})();
+</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script></body></html>
